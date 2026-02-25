@@ -1,0 +1,67 @@
+:root {
+    --bg: #0f172a;
+    --text: #f8fafc;
+    --accent: #38bdf8;
+    --nav-bg: rgba(15, 23, 42, 0.9);
+}
+
+body.light-mode {
+    --bg: #f8fafc;
+    --text: #0f172a;
+    --accent: #0284c7;
+    --nav-bg: rgba(248, 250, 252, 0.9);
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    transition: 0.3s;
+}
+
+.navbar {
+    position: fixed;
+    top: 0; width: 100%;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 5%; background: var(--nav-bg); backdrop-filter: blur(10px);
+    z-index: 1000; box-sizing: border-box;
+}
+
+.nav-links { display: flex; list-style: none; gap: 20px; }
+.nav-links a { color: var(--text); text-decoration: none; font-weight: 500; }
+
+.hero { padding: 150px 5% 50px; display: flex; align-items: center; justify-content: space-around; }
+
+/* تنسيق الأيقونات الزجاجية */
+.contact-glass-grid { display: flex; gap: 15px; margin-top: 25px; }
+
+.glass-icon-card {
+    width: 45px; height: 45px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: var(--accent);
+    font-size: 1.2rem;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: 0.3s;
+}
+
+.glass-icon-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px var(--accent);
+    background: var(--accent);
+    color: white;
+}
+
+.profile-img {
+    max-width: 350px;
+    filter: drop-shadow(0 0 20px var(--accent));
+}
+
+.theme-btn {
+    background: none; border: 1px solid var(--accent); color: var(--accent);
+    cursor: pointer; padding: 5px 10px; border-radius: 8px;
+}

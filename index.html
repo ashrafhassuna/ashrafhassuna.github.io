@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashraf Hassan | Odoo Implementer</title>
+
+    <meta property="og:title" content="Ashraf Hassan | Odoo ERP ">
+    <meta property="og:description" content="Command Your Company from Anywhere. Expert Odoo implementation and financial strategy.">
+    <meta property="og:image" content="https://ashraf-erp.github.io/ashraf-odoo-portfolio/portfolio/ashraf.png">
+    <meta property="og:url" content="https://ashraf-erp.github.io/ashraf-odoo-portfolio/portfolio/">
+    <meta property="og:type" content="website">
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #0f172a; --text: #f8fafc; --accent: #38bdf8;
+            --nav-bg: rgba(15, 23, 42, 0.9); --glass: rgba(255, 255, 255, 0.05);
+        }
+        body { background: var(--bg); color: var(--text); margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+        .navbar { position: fixed; top: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background: var(--nav-bg); backdrop-filter: blur(10px); z-index: 1000; box-sizing: border-box; }
+        .nav-links a { color: var(--text); text-decoration: none; margin-left: 20px; font-size: 0.9rem; opacity: 0.8; }
+        .hero { padding: 160px 8% 60px; display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+        .hero-name { font-size: clamp(2.5rem, 5vw, 3.5rem); margin: 10px 0; }
+        .hero-p { font-size: 1.15rem; opacity: 0.9; max-width: 650px; line-height: 1.6; color: #cbd5e1; }
+        .profile-img { max-width: 320px; width: 100%; filter: drop-shadow(0 0 20px var(--accent)); border-radius: 50%; }
+        .contact-glass-grid { display: flex; gap: 15px; margin-top: 25px; }
+        .glass-icon-card { width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; background: var(--glass); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: var(--accent); font-size: 1.2rem; text-decoration: none; transition: 0.3s; }
+        .glass-icon-card:hover { transform: translateY(-5px); background: var(--accent); color: white; }
+        .section { padding: 80px 8%; }
+        .section-title { font-size: 2rem; margin-bottom: 40px; border-left: 4px solid var(--accent); padding-left: 15px; }
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .skill-card { background: var(--glass); padding: 30px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); }
+        .project-card { background: var(--glass); border-radius: 25px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); max-width: 450px; }
+        .project-img-box { width: 100%; height: 220px; background: white; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .project-img-box img { width: 80%; object-fit: contain; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo" style="font-weight: bold;">AH<span style="color:var(--accent)">.</span></div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <span style="color:var(--accent); font-weight: 600; text-transform: uppercase;">Odoo Implementer</span>
+            <h1 class="hero-name">Ashraf Hassan</h1>
+            <p class="hero-p"><strong>Command Your Company from Anywhere.</strong> Transforming Chaos into Professional Order with Odoo Excellence and Strategic Financial </p>
+            <div class="contact-glass-grid">
+                <a href="https://wa.me/201027645929" target="_blank" class="glass-icon-card"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="mailto:ashraf.191998@icloud.com" class="glass-icon-card"><i class="fa-solid fa-envelope"></i></a>
+                <a href="https://www.linkedin.com/in/ashraf-hassan98/" target="_blank" class="glass-icon-card"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <img src="ashraf.png" alt="Ashraf Hassan" class="profile-img">
+        </div>
+    </section>
+
+    <section id="projects" class="section">
+        <h2 class="section-title"> Projects</h2>
+        <div class="project-card">
+            <div class="project-img-box">
+                <img src="zad-logo.jpg.jpg" alt="ZAD Electric Logo">
+            </div>
+            <div style="padding: 25px;">
+                <h3 style="color:var(--accent); margin-top:0;">ZAD ELECTRIC</h3>
+                <p style="font-size: 0.95rem; line-height: 1.6; opacity: 0.8;">Full implementation of Odoo Cloud. Structured the chart of accounts, managed opening balances, and trained the financial team.</p>
+                <span style="border: 1px solid var(--accent); color: var(--accent); padding: 4px 12px; border-radius: 15px; font-size: 0.8rem;">Odoo V. 18</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="section">
+        <h2 class="section-title">Technical Expertise</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3 style="color:var(--accent)"><i class="fa-solid fa-laptop-code"></i> Odoo Systems</h3>
+                <ul style="opacity: 0.8; line-height: 1.8;">
+                    <li>Implementation & Setup</li>
+                    <li>Inventory Management</li>
+                    <li>Financial Reporting</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3 style="color:var(--accent)"><i class="fa-solid fa-calculator"></i> Accounting</h3>
+                <ul style="opacity: 0.8; line-height: 1.8;">
+                    <li>A/P & A/R Management</li>
+                    <li>Bank Reconciliation</li>
+                    <li>Tax Declarations</li>
+                    <li>Financial Statements</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
