@@ -45,29 +45,24 @@
 
   /* ---------- header ---------- */
   .role{margin-top:12px; color:var(--ink-2); font-size:1.05rem; text-wrap:balance}
-  .actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px}
+  .meta{margin-top:9px; font-size:.9rem; color:var(--muted)}
+  .meta b{font-weight:600; color:var(--ink-2)}
+  .actions{display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-top:24px}
   .btn{
-    display:inline-flex; align-items:center; justify-content:center; gap:8px;
-    height:44px; padding:0 18px; border-radius:6px;
-    font-size:.92rem; font-weight:600; letter-spacing:.005em;
-    border:1px solid transparent; white-space:nowrap;
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    border-radius:6px; border:1px solid transparent; white-space:nowrap; letter-spacing:.005em;
   }
-  .btn svg{width:16px; height:16px; flex:none}
-  .btn-primary{background:var(--accent); color:#fff}
+  .btn svg{flex:none}
+  .btn-primary{height:44px; padding:0 18px; font-size:.92rem; font-weight:600;
+    background:var(--accent); color:#fff}
+  .btn-primary svg{width:16px; height:16px}
   .btn-primary:hover{background:#1a45c2; text-decoration:none}
-  .btn-secondary{background:#fff; border-color:var(--rule); color:var(--ink)}
-  .btn-secondary:hover{border-color:#bdb8ae; text-decoration:none}
-  .facts{margin-top:26px; font-size:.92rem; color:var(--muted); display:grid; gap:3px}
+  .btn-secondary{height:34px; padding:0 12px; font-size:.83rem; font-weight:500;
+    background:transparent; border-color:var(--rule); color:var(--ink-2)}
+  .btn-secondary svg{width:13px; height:13px}
+  .btn-secondary:hover{border-color:#c3bdb2; color:var(--ink); text-decoration:none}
+  .facts{margin-top:22px; font-size:.9rem; color:var(--muted); display:grid; gap:3px}
   .print-contact{display:none}
-
-  /* ---------- stats ---------- */
-  .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin-top:44px;
-    border-top:1px solid var(--rule); border-bottom:1px solid var(--rule)}
-  .stat{padding:18px 0}
-  .stat + .stat{border-left:1px solid var(--rule-soft); padding-left:22px}
-  .stat b{display:block; font-family:'Source Serif 4',Georgia,serif; font-weight:600;
-    font-size:1.28rem; line-height:1.2}
-  .stat span{display:block; margin-top:2px; font-size:.83rem; color:var(--muted); letter-spacing:.02em}
 
   /* ---------- experience ---------- */
   .job + .job{margin-top:30px; padding-top:30px; border-top:1px solid var(--rule-soft)}
@@ -81,18 +76,22 @@
     width:5px; height:5px; border-radius:50%; background:#b9b3a8}
 
   /* ---------- project ---------- */
-  .lede{color:var(--ink-2); margin-bottom:22px}
-  .case{border:1px solid var(--rule); background:#fff; border-radius:8px; padding:28px 30px}
-  .case-row + .case-row{margin-top:22px; padding-top:22px; border-top:1px solid var(--rule-soft)}
-  .case-row h3{font-family:'Inter',sans-serif; font-size:.72rem; font-weight:600;
-    letter-spacing:.13em; text-transform:uppercase; color:var(--muted); margin-bottom:6px}
+  .lede{font-family:'Source Serif 4',Georgia,serif; font-size:1.15rem; line-height:1.42;
+    color:var(--ink); margin-bottom:20px; text-wrap:balance}
+  .case{border:1px solid var(--rule); background:#fff; border-radius:8px; padding:26px 28px}
+  .case-row{display:grid; grid-template-columns:118px 1fr; gap:16px}
+  .case-row + .case-row{margin-top:20px; padding-top:20px; border-top:1px solid var(--rule-soft)}
+  .case-row h3{font-family:'Inter',sans-serif; font-size:.7rem; font-weight:600;
+    letter-spacing:.11em; text-transform:uppercase; color:var(--muted); margin:3px 0 0;
+    white-space:nowrap}
   .case-row p{color:var(--ink-2)}
+  .case-row ul{margin-top:0}
 
   /* ---------- capabilities ---------- */
-  .cap{display:grid; grid-template-columns:1fr 1fr; gap:34px}
+  .cap{display:grid; grid-template-columns:1fr 1fr; gap:34px; font-size:.94rem}
   .cap h3{font-family:'Inter',sans-serif; font-size:.72rem; font-weight:600; letter-spacing:.13em;
     text-transform:uppercase; color:var(--muted); margin-bottom:12px}
-  .comp{display:grid; grid-template-columns:1fr; gap:6px; color:var(--ink-2)}
+  .comp{display:grid; grid-template-columns:1fr; gap:4px; color:var(--ink-2)}
   .comp li{position:relative; padding-left:16px}
   .comp li::before{content:""; position:absolute; left:2px; top:.72em; width:5px; height:5px;
     border-radius:50%; background:#b9b3a8}
@@ -102,10 +101,14 @@
   .tools dd{margin:0; color:var(--ink-2); font-size:.95rem}
 
   /* ---------- qualifications ---------- */
-  .quals{display:grid; gap:18px}
-  .quals li{display:grid; gap:1px}
-  .quals .when{font-size:.85rem; color:var(--muted)}
-  .quals .where{font-size:.95rem; color:var(--ink-2)}
+  .quals{display:grid}
+  .quals li{display:flex; align-items:baseline; gap:16px;
+    padding:11px 0; border-top:1px solid var(--rule-soft)}
+  .quals li:first-child{border-top:0; padding-top:0}
+  .quals .what{flex:1; min-width:0}
+  .quals h3{display:inline; font-size:1rem}
+  .quals .where{display:block; margin-top:1px; font-size:.92rem; color:var(--ink-2)}
+  .quals .when{font-size:.85rem; color:var(--muted); white-space:nowrap}
 
   footer{margin-top:64px; padding-top:20px; border-top:1px solid var(--rule);
     font-size:.85rem; color:var(--muted)}
@@ -114,11 +117,13 @@
   @media (max-width:640px){
     .page{padding:44px 20px 48px}
     h1{font-size:2.1rem}
-    .actions{display:grid; grid-template-columns:1fr 1fr; gap:10px}
-    .btn{width:100%; padding:0 12px}
-    .stats{grid-template-columns:1fr; border-bottom:0}
-    .stat{padding:14px 0; border-bottom:1px solid var(--rule-soft)}
-    .stat + .stat{border-left:0; padding-left:0}
+    .actions{gap:8px}
+    .btn-primary{width:100%}
+    .btn-secondary{flex:1 1 0; padding:0 8px; gap:6px}
+    .case-row{grid-template-columns:1fr; gap:5px}
+    .case-row h3{margin:0}
+    .quals li{display:block}
+    .quals .when{display:block; margin-top:1px}
     .job-head .when{margin-left:0; width:100%}
     .case{padding:22px}
     .cap{grid-template-columns:1fr; gap:26px}
@@ -136,12 +141,11 @@
     h1{font-size:20pt}
     h2{font-size:12.5pt; margin-bottom:9px; padding-top:10px; break-after:avoid}
     section{margin-top:15px; break-inside:auto}
-    .stats{margin-top:13px}
-    .stat{padding:9px 0}
-    .stat b{font-size:10.5pt}
+    .meta{margin-top:5px; font-size:9pt; color:#333}
+    .lede{font-size:10.5pt; margin-bottom:7px}
     .case{border:0; border-radius:0; padding:0; background:#fff; break-inside:auto}
-    .case-row{padding:8px 0; break-inside:avoid}
-    .case-row + .case-row{margin-top:6px; padding-top:10px}
+    .case-row{grid-template-columns:30mm 1fr; gap:5mm; padding:6px 0; break-inside:avoid}
+    .case-row + .case-row{margin-top:4px; padding-top:8px}
     .job, .quals li{break-inside:avoid}
     .job + .job{margin-top:12px; padding-top:12px}
     footer{margin-top:10px; padding-top:10px}
@@ -154,6 +158,7 @@
   <header class="head">
     <h1>Ashraf Hassuna</h1>
     <p class="role">General accountant — full-cycle accounting, Odoo ERP implementation.</p>
+    <p class="meta"><b>2+ years</b> full-cycle accounting · <b>15+ modules</b> Odoo, hands-on · <b>FMAA</b> in progress, 2026</p>
 
     <div class="actions">
         <a class="btn btn-primary" href="Ashraf-Hassuna-CV.pdf" download>
@@ -181,12 +186,6 @@
   </header>
 
   <p class="print-contact">ashrafhassunaa@gmail.com · linkedin.com/in/ashrafhassuna · +20 102 764 5929 · ashrafhassuna.github.io</p>
-
-  <div class="stats">
-    <div class="stat"><b>2+ years</b><span>Full-cycle accounting</span></div>
-    <div class="stat"><b>15+ modules</b><span>Odoo, hands-on</span></div>
-    <div class="stat"><b>FMAA</b><span>In progress, 2026</span></div>
-  </div>
 
   <section>
     <h2>Experience</h2>
@@ -285,23 +284,19 @@
     <h2>Qualifications</h2>
     <ul class="quals">
       <li>
-        <h3>Bachelor&rsquo;s degree in Accounting</h3>
-        <span class="where">Al-Azhar University, Faculty of Commerce</span>
+        <span class="what"><h3>Bachelor&rsquo;s degree in Accounting</h3> <span class="where">Al-Azhar University, Faculty of Commerce</span></span>
         <span class="when">Sep 2017 — May 2021</span>
       </li>
       <li>
-        <h3>FMAA — Financial and Managerial Accounting Associate</h3>
-        <span class="where">infinity-ed.com</span>
+        <span class="what"><h3>FMAA — Financial and Managerial Accounting Associate</h3> <span class="where">infinity-ed.com</span></span>
         <span class="when">Jan 2026 — Present</span>
       </li>
       <li>
-        <h3>Odoo Implementation</h3>
-        <span class="where">Elaskary Academy</span>
+        <span class="what"><h3>Odoo Implementation</h3> <span class="where">Elaskary Academy</span></span>
         <span class="when">Feb — Aug 2026</span>
       </li>
       <li>
-        <h3>Odoo Accounting Workshop</h3>
-        <span class="where">RS Financial Services</span>
+        <span class="what"><h3>Odoo Accounting Workshop</h3> <span class="where">RS Financial Services</span></span>
         <span class="when">Jul — Aug 2024</span>
       </li>
     </ul>
