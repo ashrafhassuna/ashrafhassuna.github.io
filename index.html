@@ -1,308 +1,167 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ashraf Hassuna — General Accountant &amp; Odoo ERP</title>
-<meta name="description" content="Ashraf Hassuna, general accountant in 10th of Ramadan, Egypt. Full-cycle accounting, chart of accounts design and Odoo ERP implementation.">
-<meta property="og:title" content="Ashraf Hassuna — General Accountant &amp; Odoo ERP">
-<meta property="og:description" content="Full-cycle accounting, chart of accounts design and Odoo ERP implementation.">
-<meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2316181b'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='27' fill='%23f8f7f4' text-anchor='middle'%3EAH%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --paper:#f8f7f4;
-    --ink:#16181b;
-    --ink-2:#3c4249;
-    --muted:#6d737a;
-    --rule:#ddd9d1;
-    --rule-soft:#e7e3db;
-    --accent:#1c4ed8;
-    --measure:720px;
-  }
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    margin:0; background:var(--paper); color:var(--ink);
-    font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
-    font-size:16.5px; line-height:1.68;
-    -webkit-font-smoothing:antialiased;
-  }
-  .page{width:min(var(--measure),100%); margin:0 auto; padding:72px 24px 64px}
-  p{margin:0}
-  a{color:var(--accent); text-decoration:none}
-  a:hover{text-decoration:underline}
-  h1,h2,h3{font-family:'Source Serif 4',Georgia,'Times New Roman',serif; font-weight:600; margin:0}
-  h1{font-size:2.75rem; line-height:1.1; letter-spacing:-.01em}
-  h2{font-size:1.5rem; line-height:1.25; margin:0 0 22px; padding-top:20px; border-top:1px solid var(--rule)}
-  h3{font-size:1.06rem; font-weight:600}
-  ul{margin:0; padding:0; list-style:none}
-  section{margin-top:52px}
-  section:first-of-type h2{border-top:0}
-
-  /* ---------- header ---------- */
-  .role{margin-top:12px; color:var(--ink-2); font-size:1.05rem; text-wrap:balance}
-  .meta{margin-top:9px; font-size:.9rem; color:var(--muted)}
-  .meta b{font-weight:600; color:var(--ink-2)}
-  .actions{display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-top:24px}
-  .btn{
-    display:inline-flex; align-items:center; justify-content:center; gap:7px;
-    border-radius:6px; border:1px solid transparent; white-space:nowrap; letter-spacing:.005em;
-  }
-  .btn svg{flex:none}
-  .btn-primary{height:44px; padding:0 18px; font-size:.92rem; font-weight:600;
-    background:var(--accent); color:#fff}
-  .btn-primary svg{width:16px; height:16px}
-  .btn-primary:hover{background:#1a45c2; text-decoration:none}
-  .btn-secondary{height:34px; padding:0 12px; font-size:.83rem; font-weight:500;
-    background:transparent; border-color:var(--rule); color:var(--ink-2)}
-  .btn-secondary svg{width:13px; height:13px}
-  .btn-secondary:hover{border-color:#c3bdb2; color:var(--ink); text-decoration:none}
-  .facts{margin-top:22px; font-size:.9rem; color:var(--muted); display:grid; gap:3px}
-  .print-contact{display:none}
-
-  /* ---------- experience ---------- */
-  .job + .job{margin-top:30px; padding-top:30px; border-top:1px solid var(--rule-soft)}
-  .job-head{display:flex; align-items:baseline; flex-wrap:wrap; gap:10px}
-  .job-head .org{color:var(--ink-2); font-size:1rem}
-  .job-head .when{margin-left:auto; font-size:.85rem; color:var(--muted); white-space:nowrap}
-  .place{margin-top:2px; font-size:.85rem; color:var(--muted)}
-  .job ul, .case ul{margin-top:12px; display:grid; gap:7px}
-  .job li, .case li{position:relative; padding-left:18px; color:var(--ink-2)}
-  .job li::before, .case li::before{content:""; position:absolute; left:2px; top:.72em;
-    width:5px; height:5px; border-radius:50%; background:#b9b3a8}
-
-  /* ---------- project ---------- */
-  .lede{font-family:'Source Serif 4',Georgia,serif; font-size:1.15rem; line-height:1.42;
-    color:var(--ink); margin-bottom:20px; text-wrap:balance}
-  .case{border:1px solid var(--rule); background:#fff; border-radius:8px; padding:26px 28px}
-  .case-row{display:grid; grid-template-columns:118px 1fr; gap:16px}
-  .case-row + .case-row{margin-top:20px; padding-top:20px; border-top:1px solid var(--rule-soft)}
-  .case-row h3{font-family:'Inter',sans-serif; font-size:.7rem; font-weight:600;
-    letter-spacing:.11em; text-transform:uppercase; color:var(--muted); margin:3px 0 0;
-    white-space:nowrap}
-  .case-row p{color:var(--ink-2)}
-  .case-row ul{margin-top:0}
-
-  /* ---------- capabilities ---------- */
-  .cap{display:grid; grid-template-columns:1fr 1fr; gap:34px; font-size:.94rem}
-  .cap h3{font-family:'Inter',sans-serif; font-size:.72rem; font-weight:600; letter-spacing:.13em;
-    text-transform:uppercase; color:var(--muted); margin-bottom:12px}
-  .comp{display:grid; grid-template-columns:1fr; gap:4px; color:var(--ink-2)}
-  .comp li{position:relative; padding-left:16px}
-  .comp li::before{content:""; position:absolute; left:2px; top:.72em; width:5px; height:5px;
-    border-radius:50%; background:#b9b3a8}
-  .tools{display:grid; gap:12px; margin:0}
-  .tools div{display:grid; gap:1px}
-  .tools dt{font-size:.78rem; color:var(--muted); letter-spacing:.03em}
-  .tools dd{margin:0; color:var(--ink-2); font-size:.95rem}
-
-  /* ---------- qualifications ---------- */
-  .quals{display:grid}
-  .quals li{display:flex; align-items:baseline; gap:16px;
-    padding:11px 0; border-top:1px solid var(--rule-soft)}
-  .quals li:first-child{border-top:0; padding-top:0}
-  .quals .what{flex:1; min-width:0}
-  .quals h3{display:inline; font-size:1rem}
-  .quals .where{display:block; margin-top:1px; font-size:.92rem; color:var(--ink-2)}
-  .quals .when{font-size:.85rem; color:var(--muted); white-space:nowrap}
-
-  footer{margin-top:64px; padding-top:20px; border-top:1px solid var(--rule);
-    font-size:.85rem; color:var(--muted)}
-
-  /* ---------- responsive ---------- */
-  @media (max-width:640px){
-    .page{padding:44px 20px 48px}
-    h1{font-size:2.1rem}
-    .actions{gap:8px}
-    .btn-primary{width:100%}
-    .btn-secondary{flex:1 1 0; padding:0 8px; gap:6px}
-    .case-row{grid-template-columns:1fr; gap:5px}
-    .case-row h3{margin:0}
-    .quals li{display:block}
-    .quals .when{display:block; margin-top:1px}
-    .job-head .when{margin-left:0; width:100%}
-    .case{padding:22px}
-    .cap{grid-template-columns:1fr; gap:26px}
-    h2{font-size:1.32rem}
-  }
-
-  /* ---------- print ---------- */
-  @media print{
-    @page{margin:12mm 15mm}
-    body{background:#fff; color:#000; font-size:9.6pt; line-height:1.38}
-    .page{width:auto; max-width:none; padding:0}
-    a{color:#000; text-decoration:none}
-    .actions{display:none}
-    .print-contact{display:block; margin-top:10px; font-size:9pt; color:#333}
-    h1{font-size:20pt}
-    h2{font-size:12.5pt; margin-bottom:9px; padding-top:10px; break-after:avoid}
-    section{margin-top:15px; break-inside:auto}
-    .meta{margin-top:5px; font-size:9pt; color:#333}
-    .lede{font-size:10.5pt; margin-bottom:7px}
-    .case{border:0; border-radius:0; padding:0; background:#fff; break-inside:auto}
-    .case-row{grid-template-columns:30mm 1fr; gap:5mm; padding:6px 0; break-inside:avoid}
-    .case-row + .case-row{margin-top:4px; padding-top:8px}
-    .job, .quals li{break-inside:avoid}
-    .job + .job{margin-top:12px; padding-top:12px}
-    footer{margin-top:10px; padding-top:10px}
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ashraf Hassuna — General Accountant &amp; Odoo ERP</title>
+  <meta name="description" content="Ashraf Hassuna — general accountant in 10th of Ramadan, Egypt. Full-cycle accounting and Odoo ERP implementation: chart of accounts, opening balances, purchasing, inventory, invoicing and sales in one accounting cycle.">
+  <meta name="author" content="Ashraf Hassuna">
+  <link rel="canonical" href="https://ashrafhassuna.github.io/">
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Ashraf Hassuna">
+  <meta property="og:title" content="Ashraf Hassuna — General Accountant &amp; Odoo ERP">
+  <meta property="og:description" content="Full-cycle accounting and Odoo ERP implementation: chart of accounts, opening balances, purchasing, inventory, invoicing and sales in one accounting cycle.">
+  <meta property="og:url" content="https://ashrafhassuna.github.io/">
+  <meta property="og:image" content="https://ashrafhassuna.github.io/og-accounting.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ashraf Hassuna — General Accountant &amp; Odoo ERP">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ashrafhassuna.github.io/og-accounting.png">
+  <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-<main class="page">
+  <main class="sheet">
 
-  <header class="head">
-    <h1>Ashraf Hassuna</h1>
-    <p class="role">General accountant — full-cycle accounting, Odoo ERP implementation.</p>
-    <p class="meta"><b>2+ years</b> full-cycle accounting · <b>15+ modules</b> Odoo, hands-on · <b>FMAA</b> in progress, 2026</p>
+    <header class="name-row">
+      <div class="monogram" aria-hidden="true"><span>A</span><span>H</span></div>
+      <h1 class="name">Ashraf Hassuna</h1>
+    </header>
 
-    <div class="actions">
-        <a class="btn btn-primary" href="Ashraf-Hassuna-CV.pdf" download>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></svg>
-          Download CV
-        </a>
-        <a class="btn btn-secondary" href="mailto:ashrafhassunaa@gmail.com">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          Email
-        </a>
-        <a class="btn btn-secondary" href="https://www.linkedin.com/in/ashrafhassuna/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9.5 9h3.83v1.64h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21h-4z"/></svg>
-          LinkedIn
-        </a>
-        <a class="btn btn-secondary" href="https://wa.me/201027645929" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.06c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.47-.72-2.94-1.16-4.79-4.2-4.94-4.4-.14-.19-1.17-1.56-1.17-2.98 0-1.41.74-2.11 1-2.4.26-.29.56-.36.75-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.8 1.99.87 2.13.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.15.26.1 1.67.79 1.96.93.29.15.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>
-          WhatsApp
-        </a>
+    <div class="cols">
+
+      <div class="col-left">
+
+        <section>
+          <h2 class="label">About me</h2>
+          <div class="entry">
+            <h3>General Accountant</h3>
+            <p class="sub">Full-cycle accounting &amp; Odoo ERP implementation</p>
+            <p>2+ years full-cycle accounting &bull; 15+ modules Odoo, hands-on &bull; FMAA in progress, 2026</p>
+            <p>Based in 10th of Ramadan, Egypt. Open to accounting and Odoo implementation roles.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="label">Experience</h2>
+
+          <div class="entry">
+            <h3>ZAD Electric</h3>
+            <p class="sub">Sep 2024 – Present | General Accountant | 10th of Ramadan, Egypt</p>
+            <ul>
+              <li>Rebuilt the company&rsquo;s entire financial records from disorganized data into a structured, full accounting cycle.</li>
+              <li>Designed a functional chart of accounts and the standard operating procedures behind it, covering every financial transaction.</li>
+              <li>Built a manual-to-digital workflow that keeps each revenue and expenditure cycle documented, tracked and reconciled.</li>
+              <li>Standardized the Odoo configuration to strengthen ERP governance, aligning the system with the new accounting cycle and giving management reliable, real-time data.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <h3>Mosaique Beach Resort</h3>
+            <p class="sub">Jun 2023 – Aug 2024 | Night Editor | Taba Heights, Egypt</p>
+            <p>Reviewed guest costs daily, prepared the day&rsquo;s cost reports and approved them before close.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="label">Selected project</h2>
+
+          <div class="entry">
+            <h3>ZAD Electric</h3>
+            <p class="sub">Odoo Cloud implementation | electrical industries manufacturer</p>
+            <p><span class="lead">Starting point:</span> financial records sat in disconnected spreadsheets and paper, with no chart of accounts to report against and no repeatable procedure behind each entry.</p>
+            <p><span class="lead">Scope:</span> accounting, purchasing, inventory, invoicing and sales, set up as one cycle inside Odoo Cloud.</p>
+            <p><span class="lead">What I did</span></p>
+            <ul>
+              <li>Built a chart of accounts for this company&rsquo;s transactions rather than adapting a template.</li>
+              <li>Loaded the opening balances so the system started from a reconciled position.</li>
+              <li>Configured the modules so purchasing, inventory, invoicing and sales post into the accounting cycle.</li>
+              <li>Wrote the procedures for each step and trained the finance team to run the cycle in Odoo.</li>
+            </ul>
+            <p><span class="lead">What changed</span></p>
+            <ul>
+              <li>Revenue and expenditure cycles are documented, tracked and reconciled in one system.</li>
+              <li>Management reads reliable, real-time figures from Odoo instead of waiting on compiled reports.</li>
+              <li>The finance team runs the cycle themselves, following written procedures.</li>
+            </ul>
+          </div>
+        </section>
+
       </div>
 
-    <div class="facts">
-      <span>Based in 10th of Ramadan, Egypt</span>
-      <span>Open to accounting &amp; Odoo implementation roles</span>
+      <div class="col-right">
+
+        <section>
+          <h2 class="label">Capabilities</h2>
+
+          <div class="entry">
+            <h3>Core competencies</h3>
+            <ul>
+              <li>IFRS compliance</li>
+              <li>Full accounting cycle</li>
+              <li>Chart of accounts design</li>
+              <li>ERP implementation (Odoo)</li>
+              <li>Bank &amp; intercompany reconciliation</li>
+              <li>Payroll processing</li>
+              <li>Accounts payable &amp; receivable</li>
+              <li>Inventory &amp; procurement tracking</li>
+              <li>Cash flow &amp; liquidity management</li>
+            </ul>
+          </div>
+
+          <div class="entry facts">
+            <h3>Tools &amp; standards</h3>
+            <p><span class="lead">ERP:</span> Odoo — 15+ modules: accounting, inventory, purchase, sales, invoicing</p>
+            <p><span class="lead">Spreadsheets:</span> Advanced Excel</p>
+            <p><span class="lead">Standards:</span> IFRS 15, IAS 2</p>
+            <p><span class="lead">Languages:</span> Arabic (native), English (intermediate)</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="label">Qualifications</h2>
+
+          <div class="entry">
+            <h3>Bachelor&rsquo;s degree in Accounting</h3>
+            <p class="sub">Sep 2017 – May 2021 | Al-Azhar University, Faculty of Commerce</p>
+          </div>
+
+          <div class="entry">
+            <h3>FMAA — Financial and Managerial Accounting Associate</h3>
+            <p class="sub">Jan 2026 – Present | infinity-ed.com</p>
+          </div>
+
+          <div class="entry">
+            <h3>Odoo Implementation</h3>
+            <p class="sub">Feb – Aug 2026 | Elaskary Academy</p>
+          </div>
+
+          <div class="entry">
+            <h3>Odoo Accounting Workshop</h3>
+            <p class="sub">Jul – Aug 2024 | RS Financial Services</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="label">Contact</h2>
+          <ul class="plain">
+            <li><a href="mailto:ashrafhassunaa@gmail.com">ashrafhassunaa@gmail.com <span class="mark">↗</span></a></li>
+            <li><a href="https://www.linkedin.com/in/ashrafhassuna/">linkedin.com/in/ashrafhassuna <span class="mark">↗</span></a></li>
+            <li><a href="https://wa.me/201027645929">WhatsApp: +20 102 764 5929 <span class="mark">↗</span></a></li>
+            <li><a href="/Ashraf-Hassuna-CV.pdf">Download CV (PDF) <span class="mark">↓</span></a></li>
+            <li>10th of Ramadan, Egypt</li>
+            <li><a href="/odoo/">Odoo profile <span class="mark">→</span></a></li>
+          </ul>
+        </section>
+
+      </div>
+
     </div>
-  </header>
 
-  <p class="print-contact">ashrafhassunaa@gmail.com · linkedin.com/in/ashrafhassuna · +20 102 764 5929 · ashrafhassuna.github.io</p>
-
-  <section>
-    <h2>Experience</h2>
-
-    <article class="job">
-      <div class="job-head">
-        <h3>General Accountant</h3>
-        <span class="org">ZAD Electric</span>
-        <span class="when">Sep 2024 — Present</span>
-      </div>
-      <p class="place">10th of Ramadan, Egypt</p>
-      <ul>
-        <li>Rebuilt the company&rsquo;s entire financial records from disorganized data into a structured, full accounting cycle.</li>
-        <li>Designed a functional chart of accounts and the standard operating procedures behind it, covering every financial transaction.</li>
-        <li>Built a manual-to-digital workflow that keeps each revenue and expenditure cycle documented, tracked and reconciled.</li>
-        <li>Standardized the Odoo configuration to strengthen ERP governance, aligning the system with the new accounting cycle and giving management reliable, real-time data.</li>
-      </ul>
-    </article>
-
-    <article class="job">
-      <div class="job-head">
-        <h3>Night Editor</h3>
-        <span class="org">Mosaique Beach Resort</span>
-        <span class="when">Jun 2023 — Aug 2024</span>
-      </div>
-      <p class="place">Taba Heights, Egypt</p>
-      <ul>
-        <li>Reviewed guest costs daily, prepared the day&rsquo;s cost reports and approved them before close.</li>
-      </ul>
-    </article>
-  </section>
-
-  <section>
-    <h2>Selected project</h2>
-    <p class="lede">ZAD Electric — an Odoo Cloud implementation for an electrical industries manufacturer.</p>
-
-    <div class="case">
-      <div class="case-row">
-        <h3>Starting point</h3>
-        <p>Financial records sat in disconnected spreadsheets and paper, with no chart of accounts to report against and no repeatable procedure behind each entry.</p>
-      </div>
-      <div class="case-row">
-        <h3>Scope</h3>
-        <p>Accounting, purchasing, inventory, invoicing and sales, set up as one cycle inside Odoo Cloud.</p>
-      </div>
-      <div class="case-row">
-        <h3>What I did</h3>
-        <ul>
-          <li>Built a chart of accounts for this company&rsquo;s transactions rather than adapting a template.</li>
-          <li>Loaded the opening balances so the system started from a reconciled position.</li>
-          <li>Configured the modules so purchasing, inventory, invoicing and sales post into the accounting cycle.</li>
-          <li>Wrote the procedures for each step and trained the finance team to run the cycle in Odoo.</li>
-        </ul>
-      </div>
-      <div class="case-row">
-        <h3>What changed</h3>
-        <ul>
-          <li>Revenue and expenditure cycles are documented, tracked and reconciled in one system.</li>
-          <li>Management reads reliable, real-time figures from Odoo instead of waiting on compiled reports.</li>
-          <li>The finance team runs the cycle themselves, following written procedures.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Capabilities</h2>
-    <div class="cap">
-      <div>
-        <h3>Core competencies</h3>
-        <ul class="comp">
-          <li>IFRS compliance</li>
-          <li>Full accounting cycle</li>
-          <li>Chart of accounts design</li>
-          <li>ERP implementation (Odoo)</li>
-          <li>Bank &amp; intercompany reconciliation</li>
-          <li>Payroll processing</li>
-          <li>Accounts payable &amp; receivable</li>
-          <li>Inventory &amp; procurement tracking</li>
-          <li>Cash flow &amp; liquidity management</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Tools &amp; standards</h3>
-        <dl class="tools">
-          <div><dt>ERP</dt><dd>Odoo — 15+ modules: accounting, inventory, purchase, sales, invoicing</dd></div>
-          <div><dt>Spreadsheets</dt><dd>Advanced Excel</dd></div>
-          <div><dt>Standards</dt><dd>IFRS 15, IAS 2</dd></div>
-          <div><dt>Languages</dt><dd>Arabic (native), English (intermediate)</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Qualifications</h2>
-    <ul class="quals">
-      <li>
-        <span class="what"><h3>Bachelor&rsquo;s degree in Accounting</h3> <span class="where">Al-Azhar University, Faculty of Commerce</span></span>
-        <span class="when">Sep 2017 — May 2021</span>
-      </li>
-      <li>
-        <span class="what"><h3>FMAA — Financial and Managerial Accounting Associate</h3> <span class="where">infinity-ed.com</span></span>
-        <span class="when">Jan 2026 — Present</span>
-      </li>
-      <li>
-        <span class="what"><h3>Odoo Implementation</h3> <span class="where">Elaskary Academy</span></span>
-        <span class="when">Feb — Aug 2026</span>
-      </li>
-      <li>
-        <span class="what"><h3>Odoo Accounting Workshop</h3> <span class="where">RS Financial Services</span></span>
-        <span class="when">Jul — Aug 2024</span>
-      </li>
-    </ul>
-  </section>
-
-  <footer>Ashraf Hassuna · 2026</footer>
-</main>
+  </main>
 </body>
+
 </html>

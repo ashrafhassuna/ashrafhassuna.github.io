@@ -4,6 +4,6 @@
 
 ![](docs/showcase/light-3-project.png)
 
-![](docs/showcase/light-4-skills.png)
+![](docs/showcase/light-4-qualifications.png)
 
 ![](docs/showcase/light-5-phone.png)
