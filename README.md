@@ -1,7 +1,9 @@
-![](docs/showcase/panel-1-desktop-hero.png)
+![](docs/showcase/light-1-hero.png)
 
-![](docs/showcase/panel-2-desktop-projects.png)
+![](docs/showcase/light-2-experience.png)
 
-![](docs/showcase/panel-3-desktop-skills.png)
+![](docs/showcase/light-3-project.png)
 
-![](docs/showcase/panel-4-phone-hero.png)
+![](docs/showcase/light-4-skills.png)
+
+![](docs/showcase/light-5-phone.png)
