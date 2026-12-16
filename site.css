@@ -40,7 +40,7 @@
 /* Print: one clean sheet, tighter margins than the template's default. */
 @media print {
   html {
-    font-size: 13.5px;
+    font-size: 13px;
   }
 
   .page,
@@ -53,14 +53,34 @@
   }
 
   .page {
-    padding: 24px 32px !important;
+    padding: 14px 26px !important;
+  }
+
+  .page h2 {
+    margin-bottom: 0.4rem !important;
+  }
+
+  .page p[class~="mt-2.1"] {
+    margin-top: 0.32rem !important;
+  }
+
+  .page section[class~="mb-4.5"] {
+    margin-bottom: 0.55rem !important;
   }
 
   .page > header {
-    margin-bottom: 0.5rem !important;
+    margin-bottom: 0.3rem !important;
   }
 
   .page > div > section {
-    margin-top: 1.2rem !important;
+    margin-top: 0.7rem !important;
+  }
+
+  .bullets {
+    margin-top: 0.35rem !important;
+  }
+
+  .bullets > li {
+    margin-top: 0.12rem !important;
   }
 }
