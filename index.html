@@ -1,103 +1,426 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ashraf Hassuna | Odoo Implementer</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashraf Hassuna — General Accountant &amp; Odoo ERP</title>
+<meta name="description" content="Ashraf Hassuna — general accountant with two years of full-cycle accounting experience and Odoo ERP implementation. Chart of accounts, reconciliations, IFRS reporting.">
+<meta property="og:title" content="Ashraf Hassuna — General Accountant &amp; Odoo ERP">
+<meta property="og:description" content="Full accounting cycles, structured from scratch, running on Odoo.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a1120; --bg-2:#0e1728; --panel:#111c2f; --panel-2:#0f1a2b;
+    --line:rgba(148,178,214,.14); --line-strong:rgba(148,178,214,.24);
+    --text:#e9eff8; --muted:#93a4bc; --muted-2:#6f8199;
+    --accent:#38bdf8; --accent-soft:rgba(56,189,248,.12);
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.65;
+  }
+  a{color:inherit; text-decoration:none}
+  img{max-width:100%; display:block}
+  .wrap{width:min(1120px,92vw); margin-inline:auto}
+  .glow{position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(60% 40% at 78% 6%, rgba(56,189,248,.14), transparent 70%),
+      radial-gradient(50% 40% at 8% 30%, rgba(56,189,248,.07), transparent 70%);
+  }
+  main{position:relative; z-index:1}
 
-    <meta property="og:title" content="Ashraf Hassuna | Odoo ERP ">
-    <meta property="og:description" content="Command Your Company from Anywhere. Expert Odoo implementation and financial strategy.">
-    <meta property="og:image" content="https://ashraf-erp.github.io/ashraf-odoo-portfolio/portfolio/ashraf.png">
-    <meta property="og:url" content="https://ashraf-erp.github.io/ashraf-odoo-portfolio/portfolio/">
-    <meta property="og:type" content="website">
+  /* ---------- nav ---------- */
+  .nav{position:sticky; top:0; z-index:50; backdrop-filter:blur(14px);
+    background:rgba(10,17,32,.78); border-bottom:1px solid var(--line)}
+  .nav-in{display:flex; align-items:center; gap:28px; height:66px}
+  .brand{font-weight:800; letter-spacing:.5px; font-size:1.05rem}
+  .brand span{color:var(--accent)}
+  .nav-links{display:flex; gap:26px; margin-left:auto; font-size:.9rem; color:var(--muted)}
+  .nav-links a:hover{color:var(--text)}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:9px; white-space:nowrap; font-weight:600; font-size:.9rem;
+    padding:11px 18px; border-radius:11px; border:1px solid transparent; cursor:pointer;
+    transition:transform .18s ease, background .18s ease, border-color .18s ease}
+  .btn svg{width:16px; height:16px}
+  .btn-primary{background:var(--accent); color:#04121d}
+  .btn-primary:hover{transform:translateY(-1px); background:#5ac9fb}
+  .btn-ghost{border-color:var(--line-strong); color:var(--text); background:rgba(255,255,255,.02)}
+  .btn-ghost:hover{border-color:var(--accent); color:var(--accent)}
+  .nav .btn{padding:9px 15px}
 
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --bg: #0f172a; --text: #f8fafc; --accent: #38bdf8;
-            --nav-bg: rgba(15, 23, 42, 0.9); --glass: rgba(255, 255, 255, 0.05);
-        }
-        body { background: var(--bg); color: var(--text); margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
-        .navbar { position: fixed; top: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background: var(--nav-bg); backdrop-filter: blur(10px); z-index: 1000; box-sizing: border-box; }
-        .nav-links a { color: var(--text); text-decoration: none; margin-left: 20px; font-size: 0.9rem; opacity: 0.8; }
-        .hero { padding: 160px 8% 60px; display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
-        .hero-name { font-size: clamp(2.5rem, 5vw, 3.5rem); margin: 10px 0; }
-        .hero-p { font-size: 1.15rem; opacity: 0.9; max-width: 650px; line-height: 1.6; color: #cbd5e1; }
-        .profile-img { max-width: 320px; width: 100%; filter: drop-shadow(0 0 20px var(--accent)); border-radius: 50%; }
-        .contact-glass-grid { display: flex; gap: 15px; margin-top: 25px; }
-        .glass-icon-card { width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; background: var(--glass); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: var(--accent); font-size: 1.2rem; text-decoration: none; transition: 0.3s; }
-        .glass-icon-card:hover { transform: translateY(-5px); background: var(--accent); color: white; }
-        .section { padding: 80px 8%; }
-        .section-title { font-size: 2rem; margin-bottom: 40px; border-left: 4px solid var(--accent); padding-left: 15px; }
-        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
-        .skill-card { background: var(--glass); padding: 30px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); }
-        .project-card { background: var(--glass); border-radius: 25px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); max-width: 450px; }
-        .project-img-box { width: 100%; height: 220px; background: white; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-        .project-img-box img { width: 80%; object-fit: contain; }
-    </style>
+  /* ---------- hero ---------- */
+  .hero{display:grid; grid-template-columns:1.25fr .75fr; gap:56px; align-items:center;
+    padding:84px 0 64px}
+  .eyebrow{font-size:.78rem; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--accent); font-weight:700}
+  h1{font-size:clamp(2.6rem,5.2vw,4rem); line-height:1.06; letter-spacing:-.02em;
+    margin:14px 0 0; font-weight:800}
+  .role{margin:16px 0 0; font-size:1.06rem; color:#c8d6e8; font-weight:600}
+  .role i{color:var(--muted-2); font-style:normal; padding:0 6px}
+  .lede{margin:18px 0 0; color:var(--muted); font-size:1.04rem; max-width:56ch}
+  .hero-cta{display:flex; align-items:center; gap:14px; margin-top:30px; flex-wrap:wrap}
+  .icons{display:flex; gap:10px}
+  .icon{width:42px; height:42px; display:grid; place-items:center; border-radius:11px;
+    border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--accent);
+    transition:.18s ease}
+  .icon:hover{transform:translateY(-2px); border-color:var(--accent); background:var(--accent-soft)}
+  .icon svg{width:18px; height:18px}
+  .hero-meta{margin-top:22px; display:flex; gap:8px 18px; flex-wrap:wrap;
+    font-size:.88rem; color:var(--muted-2)}
+  .hero-meta b{color:var(--muted); font-weight:600}
+  .portrait{position:relative; justify-self:center}
+  .portrait img{width:min(330px,72vw); border-radius:50%;
+    filter:drop-shadow(0 0 34px rgba(56,189,248,.35))}
+  .portrait::after{content:""; position:absolute; inset:-14%; z-index:-1; border-radius:50%;
+    background:radial-gradient(circle, rgba(56,189,248,.18), transparent 62%)}
+
+  /* ---------- facts ---------- */
+  .facts{display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; margin-bottom:12px}
+  .fact{background:var(--panel-2); padding:22px 24px}
+  .fact b{display:block; font-size:1.32rem; letter-spacing:-.01em}
+  .fact span{font-size:.82rem; color:var(--muted-2); letter-spacing:.04em}
+
+  /* ---------- sections ---------- */
+  section{padding:74px 0 0}
+  .sec-head{display:flex; align-items:baseline; gap:16px; margin-bottom:34px}
+  .sec-head h2{font-size:1.9rem; margin:0; letter-spacing:-.015em}
+  .sec-head .tag{font-size:.74rem; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--accent); font-weight:700; padding-bottom:4px}
+  .sec-head .rule{flex:1; height:1px; background:var(--line)}
+
+  /* experience */
+  .job{display:grid; grid-template-columns:230px 1fr; gap:34px; padding:28px 0;
+    border-top:1px solid var(--line)}
+  .job:last-child{border-bottom:1px solid var(--line)}
+  .job-when{font-size:.88rem; color:var(--accent); font-weight:600}
+  .job-where{font-size:.84rem; color:var(--muted-2); margin-top:4px}
+  .job h3{margin:0; font-size:1.14rem}
+  .job h3 span{color:var(--muted); font-weight:500}
+  .job ul{margin:14px 0 0; padding-left:18px; color:var(--muted)}
+  .job li{margin-bottom:9px}
+  .job li::marker{color:var(--accent)}
+
+  /* project case study */
+  .case{background:linear-gradient(180deg,var(--panel),var(--panel-2));
+    border:1px solid var(--line-strong); border-radius:22px; padding:38px;
+    display:grid; grid-template-columns:1fr 300px; gap:44px}
+  .case h3{margin:0; font-size:1.5rem; letter-spacing:-.01em}
+  .case .sub{margin:8px 0 0; color:var(--muted); font-size:.95rem}
+  .case ul{margin:22px 0 0; padding:0; list-style:none}
+  .case li{position:relative; padding-left:26px; margin-bottom:12px; color:var(--muted)}
+  .case li::before{content:""; position:absolute; left:0; top:10px; width:9px; height:9px;
+    border-radius:3px; background:var(--accent-soft); border:1px solid var(--accent)}
+  .case-side{border-left:1px solid var(--line); padding-left:32px}
+  .logo-box{background:#fff; border-radius:14px; padding:16px; display:grid; place-items:center}
+  .logo-box img{width:100%; max-width:190px; object-fit:contain}
+  .meta{margin:22px 0 0; display:grid; gap:14px}
+  .meta div{font-size:.86rem}
+  .meta dt{color:var(--muted-2); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase}
+  .meta dd{margin:3px 0 0; color:var(--text)}
+  .chips{display:flex; flex-wrap:wrap; gap:7px; margin-top:6px}
+  .chip{font-size:.75rem; padding:4px 10px; border-radius:999px;
+    border:1px solid var(--line-strong); color:#c3d3e6}
+
+  /* skills */
+  .cols{display:grid; grid-template-columns:1.15fr .85fr; gap:22px}
+  .panel{background:var(--panel-2); border:1px solid var(--line); border-radius:var(--radius); padding:28px}
+  .panel h3{margin:0 0 18px; font-size:1rem; letter-spacing:.02em}
+  .comp{display:grid; grid-template-columns:1fr 1fr; gap:9px 24px; margin:0; padding:0; list-style:none;
+    color:var(--muted); font-size:.94rem}
+  .comp li{display:flex; gap:10px; align-items:flex-start}
+  .comp li::before{content:""; margin-top:9px; width:5px; height:5px; border-radius:50%;
+    background:var(--accent); flex:none}
+  .tools{display:grid; gap:16px; margin:0}
+  .tools div{display:grid; gap:3px}
+  .tools dt{font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted-2)}
+  .tools dd{margin:0; color:var(--muted); font-size:.94rem}
+  .tools dd b{color:var(--text); font-weight:600}
+
+  /* education */
+  .edu{display:grid; grid-template-columns:1fr 1fr; gap:22px}
+  .item{background:var(--panel-2); border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px 26px}
+  .item .k{font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:700}
+  .item h3{margin:10px 0 4px; font-size:1.02rem}
+  .item p{margin:0; color:var(--muted); font-size:.9rem}
+
+  /* closing cta */
+  .closing{margin:74px 0 0; border-top:1px solid var(--line); padding:56px 0 64px;
+    display:flex; align-items:center; justify-content:space-between; gap:30px; flex-wrap:wrap}
+  .closing h2{margin:0; font-size:1.7rem; letter-spacing:-.015em}
+  .closing p{margin:8px 0 0; color:var(--muted)}
+  .closing .hero-cta{margin-top:0}
+  footer{border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted-2); font-size:.84rem;
+    display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    section{padding:52px 0 0}
+    .hero{grid-template-columns:1fr; gap:36px; padding:44px 0 36px}
+    .sec-head{flex-direction:column; align-items:flex-start; gap:8px; margin-bottom:26px}
+    .sec-head .rule{display:none}
+    .sec-head h2{font-size:1.5rem}
+    .fact{padding:18px 20px}
+    .closing{margin-top:52px; padding:44px 0 48px}
+    .portrait{order:-1; justify-self:start}
+    .portrait img{width:190px}
+    .facts{grid-template-columns:1fr 1fr}
+    .case{grid-template-columns:1fr; padding:26px}
+    .case-side{border-left:0; border-top:1px solid var(--line); padding:26px 0 0}
+    .cols,.edu{grid-template-columns:1fr}
+    .job{grid-template-columns:1fr; gap:10px; padding:24px 0}
+    .comp{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .closing{flex-direction:column; align-items:flex-start}
+    .closing .hero-cta{margin-top:20px}
+  }
+  @media (max-width:520px){
+    .hero-cta{gap:10px}
+    .hero-cta > .btn-primary{width:100%; justify-content:center}
+    .hero .hero-cta > .btn-ghost{display:none}
+    .closing .hero-cta{flex-direction:column; align-items:stretch; width:100%}
+    .closing .btn{width:100%}
+  }
+</style>
 </head>
 <body>
-    <nav class="navbar">
-        <div class="logo" style="font-weight: bold;">AH<span style="color:var(--accent)">.</span></div>
-        <div class="nav-links">
-            <a href="#home">Home</a>
-            <a href="#projects">Projects</a>
-            <a href="#skills">Skills</a>
-        </div>
-    </nav>
+<div class="glow"></div>
 
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <span style="color:var(--accent); font-weight: 600; text-transform: uppercase;">Odoo Implementer</span>
-            <h1 class="hero-name">Ashraf Hassuna</h1>
-            <p class="hero-p"><strong>Command Your Company from Anywhere.</strong> Transforming Chaos into Professional Order with Odoo Excellence and Strategic Financial </p>
-            <div class="contact-glass-grid">
-                <a href="https://wa.me/201027645929" target="_blank" class="glass-icon-card"><i class="fa-brands fa-whatsapp"></i></a>
-                <a href="mailto:ashraf.191998@icloud.com" class="glass-icon-card"><i class="fa-solid fa-envelope"></i></a>
-                <a href="https://www.linkedin.com/in/ashraf-hassan98/" target="_blank" class="glass-icon-card"><i class="fa-brands fa-linkedin-in"></i></a>
-            </div>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="brand">AH<span>.</span></a>
+    <div class="nav-links">
+      <a href="#experience">Experience</a>
+      <a href="#project">Project</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#education">Education</a>
+    </div>
+    <a class="btn btn-primary" href="Ashraf-Hassuna-CV.pdf" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></svg>
+      Download CV
+    </a>
+  </div>
+</nav>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero" style="padding-top:76px">
+      <div>
+        <div class="eyebrow">General Accountant · Odoo ERP</div>
+        <h1>Ashraf Hassuna</h1>
+        <p class="role">Full accounting cycles <i>·</i> FMAA <i>·</i> Odoo implementation</p>
+        <p class="lede">Two years building financial records that hold up: chart of accounts, reconciliations and reporting designed from scratch, then run inside Odoo so management sees the numbers in real time.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="Ashraf-Hassuna-CV.pdf" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></svg>
+            Download CV
+          </a>
+          <a class="btn btn-ghost" href="mailto:ashrafhassunaa@gmail.com">Get in touch</a>
+          <div class="icons">
+            <a class="icon" href="https://wa.me/201027645929" target="_blank" rel="noopener" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.06c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.47-.72-2.94-1.16-4.79-4.2-4.94-4.4-.14-.19-1.17-1.56-1.17-2.98 0-1.41.74-2.11 1-2.4.26-.29.56-.36.75-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.8 1.99.87 2.13.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.15.26.1 1.67.79 1.96.93.29.15.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>
+            </a>
+            <a class="icon" href="mailto:ashrafhassunaa@gmail.com" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </a>
+            <a class="icon" href="https://www.linkedin.com/in/ashrafhassuna/" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9.5 9h3.83v1.64h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21h-4z"/></svg>
+            </a>
+          </div>
         </div>
-        <div class="hero-visual">
-            <img src="ashraf.png" alt="Ashraf Hassuna" class="profile-img">
+        <div class="hero-meta">
+          <span><b>Based in</b> 10th of Ramadan, Egypt</span>
+          <span><b>Open to</b> accounting &amp; Odoo implementation roles</span>
         </div>
+      </div>
+      <div class="portrait">
+        <img src="ashraf.png" alt="Ashraf Hassuna">
+      </div>
     </section>
 
-    <section id="projects" class="section">
-        <h2 class="section-title"> Projects</h2>
-        <div class="project-card">
-            <div class="project-img-box">
-                <img src="zad-logo.jpg.jpg" alt="ZAD Electric Logo">
-            </div>
-            <div style="padding: 25px;">
-                <h3 style="color:var(--accent); margin-top:0;">ZAD ELECTRIC</h3>
-                <p style="font-size: 0.95rem; line-height: 1.6; opacity: 0.8;">Full implementation of Odoo Cloud. Structured the chart of accounts, managed opening balances, and trained the financial team.</p>
-                <span style="border: 1px solid var(--accent); color: var(--accent); padding: 4px 12px; border-radius: 15px; font-size: 0.8rem;">Odoo V. 18</span>
-            </div>
+    <div class="facts">
+      <div class="fact"><b>2+ years</b><span>FULL-CYCLE ACCOUNTING</span></div>
+      <div class="fact"><b>15+ modules</b><span>ODOO HANDS-ON</span></div>
+      <div class="fact"><b>Odoo 18</b><span>IMPLEMENTATION DELIVERED</span></div>
+      <div class="fact"><b>FMAA</b><span>IN PROGRESS · 2026</span></div>
+    </div>
+
+    <section id="experience">
+      <div class="sec-head">
+        <span class="tag">01 — Experience</span>
+        <h2>Where I&rsquo;ve worked</h2>
+        <span class="rule"></span>
+      </div>
+
+      <div class="job">
+        <div>
+          <div class="job-when">Sep 2024 — Present</div>
+          <div class="job-where">10th of Ramadan, Egypt</div>
         </div>
+        <div>
+          <h3>General Accountant <span>— ZAD Electric</span></h3>
+          <ul>
+            <li>Rebuilt the company&rsquo;s entire financial records from disorganized data into a structured, full accounting cycle, with 100% data accuracy.</li>
+            <li>Designed a functional chart of accounts and the standard operating procedures behind it, covering every financial transaction.</li>
+            <li>Built a manual-to-digital workflow that keeps each revenue and expenditure cycle documented, tracked and reconciled.</li>
+            <li>Standardized the Odoo configuration to strengthen ERP governance, aligning the system with the new accounting cycle and giving management reliable, real-time data.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div>
+          <div class="job-when">Jun 2023 — Aug 2024</div>
+          <div class="job-where">Taba Heights, Egypt</div>
+        </div>
+        <div>
+          <h3>Night Editor <span>— Mosaique Beach Resort</span></h3>
+          <ul>
+            <li>Reviewed guest costs daily, prepared the day&rsquo;s cost reports and approved them before close.</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
-    <section id="skills" class="section">
-        <h2 class="section-title">Technical Expertise</h2>
-        <div class="skills-grid">
-            <div class="skill-card">
-                <h3 style="color:var(--accent)"><i class="fa-solid fa-laptop-code"></i> Odoo Systems</h3>
-                <ul style="opacity: 0.8; line-height: 1.8;">
-                    <li>Implementation & Setup</li>
-                    <li>Inventory Management</li>
-                    <li>Financial Reporting</li>
-                </ul>
-            </div>
-            <div class="skill-card">
-                <h3 style="color:var(--accent)"><i class="fa-solid fa-calculator"></i> Accounting</h3>
-                <ul style="opacity: 0.8; line-height: 1.8;">
-                    <li>A/P & A/R Management</li>
-                    <li>Bank Reconciliation</li>
-                    <li>Tax Declarations</li>
-                    <li>Financial Statements</li>
-                </ul>
-            </div>
+    <section id="project">
+      <div class="sec-head">
+        <span class="tag">02 — Selected project</span>
+        <h2>Odoo implementation, end to end</h2>
+        <span class="rule"></span>
+      </div>
+
+      <div class="case">
+        <div>
+          <h3>ZAD Electric — accounting on Odoo 18</h3>
+          <p class="sub">A full implementation of Odoo Cloud for an electrical industries manufacturer, from a paper-and-spreadsheet backlog to a live, reconciled accounting system.</p>
+          <ul>
+            <li>Structured the chart of accounts and opening balances from scratch, so every account mapped to a real reporting line.</li>
+            <li>Migrated disorganized records into a complete accounting cycle inside Odoo, with 100% data accuracy.</li>
+            <li>Standardized Odoo configuration across purchasing, inventory, invoicing and accounting so the system matched the new cycle.</li>
+            <li>Wrote the SOPs and trained the finance team to run the cycle themselves in Odoo.</li>
+            <li>Result: documented and reconciled revenue and expenditure cycles, with real-time figures management can act on.</li>
+          </ul>
         </div>
+        <aside class="case-side">
+          <div class="logo-box"><img src="zad-logo.jpg.jpg" alt="ZAD Electric"></div>
+          <div class="meta">
+            <div>
+              <dt>Role</dt>
+              <dd>Accountant &amp; Odoo implementer</dd>
+            </div>
+            <div>
+              <dt>Timeline</dt>
+              <dd>Sep 2024 — Present</dd>
+            </div>
+            <div>
+              <dt>Stack</dt>
+              <dd class="chips">
+                <span class="chip">Odoo 18</span>
+                <span class="chip">Accounting</span>
+                <span class="chip">Invoicing</span>
+                <span class="chip">Inventory</span>
+                <span class="chip">Purchase</span>
+                <span class="chip">Sales</span>
+              </dd>
+            </div>
+          </div>
+        </aside>
+      </div>
     </section>
+
+    <section id="capabilities">
+      <div class="sec-head">
+        <span class="tag">03 — Capabilities</span>
+        <h2>What I work with</h2>
+        <span class="rule"></span>
+      </div>
+
+      <div class="cols">
+        <div class="panel">
+          <h3>Core competencies</h3>
+          <ul class="comp">
+            <li>IFRS compliance</li>
+            <li>Payroll processing</li>
+            <li>Full accounting cycle</li>
+            <li>Accounts payable &amp; receivable</li>
+            <li>Chart of accounts design</li>
+            <li>Inventory &amp; procurement tracking</li>
+            <li>ERP implementation (Odoo)</li>
+            <li>Cash flow &amp; liquidity management</li>
+            <li>Bank &amp; intercompany reconciliation</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Tools &amp; standards</h3>
+          <dl class="tools">
+            <div><dt>ERP</dt><dd><b>Odoo</b> — 15+ modules: accounting, inventory, purchase, sales, invoicing</dd></div>
+            <div><dt>Spreadsheets</dt><dd><b>Excel</b> — VLOOKUP, SUMIFS, pivot tables</dd></div>
+            <div><dt>Standards</dt><dd><b>IFRS 15</b>, <b>IAS 2</b></dd></div>
+            <div><dt>Languages</dt><dd><b>Arabic</b> native · <b>English</b> intermediate</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="sec-head">
+        <span class="tag">04 — Education &amp; training</span>
+        <h2>Qualifications</h2>
+        <span class="rule"></span>
+      </div>
+
+      <div class="edu">
+        <div class="item">
+          <div class="k">Degree</div>
+          <h3>Bachelor&rsquo;s in Accounting</h3>
+          <p>Al-Azhar University, Faculty of Commerce · Sep 2017 — May 2021 · Grade: Good</p>
+        </div>
+        <div class="item">
+          <div class="k">Certification · in progress</div>
+          <h3>FMAA — Financial and Managerial Accounting Associate</h3>
+          <p>infinity-ed.com · Jan 2026 — Present</p>
+        </div>
+        <div class="item">
+          <div class="k">Training</div>
+          <h3>Odoo Implementation</h3>
+          <p>Elaskary Academy · Feb — Aug 2026</p>
+        </div>
+        <div class="item">
+          <div class="k">Training</div>
+          <h3>Odoo Accounting Workshop</h3>
+          <p>RS Financial Services · Jul — Aug 2024</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="closing">
+      <div>
+        <h2>Want the short version?</h2>
+        <p>The full CV, one page, ready to forward.</p>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="Ashraf-Hassuna-CV.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Download CV
+        </a>
+        <a class="btn btn-ghost" href="mailto:ashrafhassunaa@gmail.com">Email me</a>
+      </div>
+    </div>
+
+    <footer>
+      <span>© <span id="yr">2026</span> Ashraf Hassuna</span>
+      <span>10th of Ramadan, Egypt · WhatsApp +20 102 764 5929 · ashrafhassunaa@gmail.com</span>
+    </footer>
+  </div>
+</main>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
 </body>
 </html>
