@@ -1,0 +1,66 @@
+/* Page-level adjustments on top of the Universal Resume stylesheet.
+   The template assumes the résumé fits one letter page, so it fixes the sheet
+   height and fills columns top-down. This content is longer: the sheet grows and
+   the two columns balance instead of spilling into a third column off the page. */
+
+@media screen {
+  .page,
+  .page > div {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  .page > div {
+    column-fill: balance !important;
+  }
+}
+
+@media print {
+  .page,
+  .page > div {
+    height: auto !important;
+  }
+
+  .page > div {
+    column-fill: balance !important;
+  }
+}
+
+/* Bulleted lists (Tailwind's preflight removes list markers; the template's
+   own lists are unmarked contact/skill lines). */
+.bullets {
+  list-style: disc outside;
+  padding-left: 1.15rem;
+}
+
+.bullets > li {
+  padding-left: 0;
+}
+
+/* Print: one clean sheet, tighter margins than the template's default. */
+@media print {
+  html {
+    font-size: 13.5px;
+  }
+
+  .page,
+  .page > div {
+    height: auto !important;
+  }
+
+  .page > div {
+    column-fill: balance !important;
+  }
+
+  .page {
+    padding: 24px 32px !important;
+  }
+
+  .page > header {
+    margin-bottom: 0.5rem !important;
+  }
+
+  .page > div > section {
+    margin-top: 1.2rem !important;
+  }
+}
