@@ -8,7 +8,6 @@
 <meta property="og:title" content="Ashraf Hassuna — General Accountant &amp; Odoo ERP">
 <meta property="og:description" content="Full-cycle accounting, chart of accounts design and Odoo ERP implementation.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://ashrafhassuna.github.io/ashraf-cv.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2316181b'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='27' fill='%23f8f7f4' text-anchor='middle'%3EAH%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,7 +43,6 @@
   section{margin-top:52px}
 
   /* ---------- header ---------- */
-  .head-top{display:grid; grid-template-columns:1fr 148px; gap:36px; align-items:start}
   .role{margin-top:12px; color:var(--ink-2); font-size:1.05rem; text-wrap:balance}
   .actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px}
   .btn{
@@ -58,7 +56,6 @@
   .btn-primary:hover{background:#1a45c2; text-decoration:none}
   .btn-secondary{background:#fff; border-color:var(--rule); color:var(--ink)}
   .btn-secondary:hover{border-color:#bdb8ae; text-decoration:none}
-  .head-photo img{width:148px; height:148px; border-radius:50%; display:block}
   .facts{margin-top:26px; font-size:.92rem; color:var(--muted); display:grid; gap:3px}
   .print-contact{display:none}
 
@@ -116,9 +113,6 @@
   @media (max-width:640px){
     .page{padding:44px 20px 48px}
     h1{font-size:2.1rem}
-    .head-top{grid-template-columns:1fr; gap:20px}
-    .head-photo{order:-1}
-    .head-photo img{width:104px; height:104px}
     .actions{display:grid; grid-template-columns:1fr 1fr; gap:10px}
     .btn{width:100%; padding:0 12px}
     .stats{grid-template-columns:1fr; border-bottom:0}
@@ -138,12 +132,10 @@
     a{color:#000; text-decoration:none}
     .actions{display:none}
     .print-contact{display:block; margin-top:10px; font-size:9pt; color:#333}
-    .head-top{grid-template-columns:1fr 88px; gap:18px}
-    .head-photo img{width:88px; height:88px}
     h1{font-size:20pt}
     h2{font-size:12.5pt; margin-bottom:9px; padding-top:10px; break-after:avoid}
     section{margin-top:15px; break-inside:auto}
-    .stats{margin-top:13px}
+    .stats{margin-top:13px; border-bottom:0}
     .stat{padding:9px 0}
     .stat b{font-size:10.5pt}
     .case{border:0; border-radius:0; padding:0; background:#fff; break-inside:auto}
@@ -159,15 +151,8 @@
 <main class="page">
 
   <header class="head">
-    <div class="head-top">
-      <div>
-        <h1>Ashraf Hassuna</h1>
-        <p class="role">General accountant — full-cycle accounting, Odoo ERP implementation.</p>
-      </div>
-      <div class="head-photo">
-        <img src="ashraf-cv.png" alt="Ashraf Hassuna">
-      </div>
-    </div>
+    <h1>Ashraf Hassuna</h1>
+    <p class="role">General accountant — full-cycle accounting, Odoo ERP implementation.</p>
 
     <div class="actions">
         <a class="btn btn-primary" href="Ashraf-Hassuna-CV.pdf" download>
